@@ -29,7 +29,9 @@
                     <a href="{{ url('/') }}" class="text-slate-600 hover:text-indigo-600 font-medium text-sm transition-colors">Home</a>
 
                     @auth
-                        <a href="{{ route('admin.dashboard') }}" class="text-slate-600 hover:text-indigo-600 font-medium text-sm transition-colors">Dashboard</a>
+                        @if(auth()->user()->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}" class="text-slate-600 hover:text-indigo-600 font-medium text-sm transition-colors">Dashboard</a>
+                        @endif
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
                             <button type="submit" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm px-3 py-1.5 rounded-lg transition-colors">Logout</button>
@@ -43,6 +45,15 @@
     </nav>
 
     <main class="flex-grow py-8">
+        @if (session('success'))
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-2">
+                <div class="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 text-sm font-medium text-emerald-700 shadow-sm" role="status">
+                    <span aria-hidden="true">✓</span>
+                    {{ session('success') }}
+                </div>
+            </div>
+        @endif
+
         @yield('content')
     </main>
 

@@ -138,6 +138,14 @@
     <!-- Main Content -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
+        @if (session('success'))
+            <div class="mb-6 flex items-start gap-3 rounded-2xl border border-green-200 bg-green-50 px-5 py-4 text-green-800 shadow-sm" role="status">
+                <svg class="h-5 w-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <p class="text-sm font-medium">{{ session('success') }}</p>
+            </div>
+        @endif
 
         <!-- Welcome / Hero Section -->
         <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-blue-600 shadow-xl mb-8">
@@ -225,9 +233,27 @@
                 <!-- Category Filter -->
                 <form
                     method="GET"
-                    action="{{ route('home') }}"
-                    class="bg-white/95 border border-white/80 shadow-sm rounded-2xl p-2 flex items-center gap-2"
+                    action="{{ route('cars.search') }}"
+                    method="GET"
+                    role="search"
+                    class="bg-white/95 border border-white/80 shadow-sm rounded-2xl p-2 flex flex-wrap sm:flex-nowrap items-center gap-2"
                 >
+
+                    <label for="car-search" class="sr-only">Search cars</label>
+                    <div class="relative w-full sm:w-56">
+                        <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+                        </svg>
+                        <input
+                            id="car-search"
+                            type="search"
+                            name="q"
+                            value="{{ $search ?? '' }}"
+                            placeholder="Search brand, model, color…"
+                            class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                        >
+                    </div>
 
                     <select
                         name="category"
@@ -256,8 +282,14 @@
                         type="submit"
                         class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition"
                     >
-                        Filter
+                        Search
                     </button>
+
+                    @if(($search ?? '') !== '' || request()->filled('category'))
+                        <a href="{{ route('home') }}" class="px-3 py-2.5 text-sm font-medium text-slate-500 hover:text-indigo-600 whitespace-nowrap">
+                            Clear
+                        </a>
+                    @endif
 
                 </form>
 
@@ -368,9 +400,9 @@
                             <!-- Price -->
                             <div class="mt-6 pt-5 border-t border-slate-100">
 
-                                <div class="flex items-end justify-between gap-4">
+                                <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
 
-                                    <div>
+                                    <div class="whitespace-nowrap">
 
                                         <p class="text-xs text-slate-400 font-medium mb-1">
                                             Starting from
@@ -414,7 +446,7 @@
                                         @else
 
                                             <span class="bg-slate-100 text-slate-400 px-4 py-2.5 rounded-xl text-sm font-semibold cursor-not-allowed">
-                                                Unavailable
+                                                Booked
                                             </span>
 
                                         @endif
@@ -442,7 +474,11 @@
                         </h3>
 
                         <p class="text-slate-500 text-sm mt-2">
-                            There are currently no cars available in this category.
+                            @if(($search ?? '') !== '')
+                                No cars match “{{ $search }}”. Try a different brand, model or color.
+                            @else
+                                There are currently no cars available in this category.
+                            @endif
                         </p>
 
                         @if(request('category'))

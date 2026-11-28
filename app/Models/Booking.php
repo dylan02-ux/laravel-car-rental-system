@@ -12,9 +12,10 @@ class Booking extends Model
     protected $fillable = [
         'user_id',
         'car_id',
-        'guest_name',
-        'guest_phone',
-        'guest_email',
+        'customer_name',
+        'customer_email',
+        'customer_phone',
+        'customer_address',
         'start_date',
         'end_date',
         'total_days',

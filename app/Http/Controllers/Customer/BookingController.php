@@ -19,27 +19,27 @@ class BookingController extends Controller
     public function storePublic(Request $request, Car $car)
     {
         $validated = $request->validate([
-            'guest_name'     => 'required|string|max:255',
-            'guest_email'    => 'required|email|max:255',
-            'guest_phone'    => 'required|string|max:50',
+            'customer_name'     => 'required|string|max:255',
+            'customer_email'    => 'required|email|max:255',
+            'customer_phone'    => 'required|string|max:50',
             'start_date'     => 'required|date|after_or_equal:today',
             'end_date'       => 'required|date|after:start_date',
-            'payment_method' => 'required|string',
+            'payment_method' => 'required|in:credit_card,cash,bank_transfer',
+        ], [
+            'end_date.after' => 'The end date must be after the start date.',
         ]);
 
-        $startDate = Carbon::parse($validated['start_date']);
-        $endDate = Carbon::parse($validated['end_date']);
-        $totalDays = max(1, $startDate->diffInDays($endDate));
-        
-        $dailyRate = $car->price_per_day ?? $car->daily_rate ?? 0;
-        $totalPrice = $totalDays * $dailyRate;
+        // Count nights between the dates: Dec 1 -> Dec 4 = 3 days (end is always after start)
+        $totalDays = Carbon::parse($validated['start_date'])->startOfDay()
+            ->diffInDays(Carbon::parse($validated['end_date'])->startOfDay());
+        $totalPrice = round($totalDays * $car->daily_rate, 2);
 
         $booking = Booking::create([
             'user_id'     => auth()->id(),
             'car_id'      => $car->id,
-            'guest_name'  => $validated['guest_name'],
-            'guest_phone' => $validated['guest_phone'],
-            'guest_email' => $validated['guest_email'],
+            'customer_name'  => $validated['customer_name'],
+            'customer_phone' => $validated['customer_phone'],
+            'customer_email' => $validated['customer_email'],
             'start_date'  => $validated['start_date'],
             'end_date'    => $validated['end_date'],
             'total_days'  => $totalDays,

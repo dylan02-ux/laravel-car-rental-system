@@ -72,7 +72,11 @@
             </h1>
 
             <p class="text-xs text-slate-400 mt-1">
-                Processed by staff: {{ $booking->user->name ?? 'Admin' }}
+                @if(($booking->user->role ?? null) === 'admin')
+                    Created by staff: {{ $booking->user->name }}
+                @else
+                    Booked online by: {{ $booking->user->name ?? 'Guest' }}
+                @endif
             </p>
 
         </div>
@@ -288,7 +292,7 @@
                         </span>
 
                         <span class="font-medium text-slate-800">
-                            {{ $booking->total_days }} Days
+                            {{ $booking->total_days }} {{ Str::plural('day', $booking->total_days) }}
                         </span>
 
                     </div>
@@ -318,37 +322,7 @@
                     </span>
 
 
-                    @if($booking->status === 'pending')
-
-                        <span class="inline-flex px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">
-                            Pending
-                        </span>
-
-                    @elseif($booking->status === 'approved')
-
-                        <span class="inline-flex px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">
-                            Approved
-                        </span>
-
-                    @elseif($booking->status === 'completed')
-
-                        <span class="inline-flex px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
-                            Completed
-                        </span>
-
-                    @elseif($booking->status === 'rejected')
-
-                        <span class="inline-flex px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold">
-                            Rejected
-                        </span>
-
-                    @else
-
-                        <span class="inline-flex px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
-                            {{ ucfirst($booking->status) }}
-                        </span>
-
-                    @endif
+                    <x-status-badge :status="$booking->status" />
 
                 </div>
 

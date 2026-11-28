@@ -136,7 +136,7 @@
 
                                     <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
 
-                                    {{ $category->cars_count }} cars
+                                    {{ $category->cars_count }} {{ Str::plural('car', $category->cars_count) }}
 
                                 </span>
 

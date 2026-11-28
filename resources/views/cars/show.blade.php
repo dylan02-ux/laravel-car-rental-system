@@ -47,14 +47,15 @@
         <div class="grid grid-cols-1 lg:grid-cols-2">
 
             <!-- Car Image -->
-            <div class="relative bg-slate-100 min-h-[360px]">
+            <div class="relative bg-gradient-to-br from-slate-100 to-slate-200 min-h-[360px] flex items-center justify-center">
 
                 @if($car->image)
 
+                    {{-- object-contain shows the whole car instead of cropping wide photos into a tall box --}}
                     <img
                         src="{{ asset('storage/' . $car->image) }}"
                         alt="{{ $car->brand }} {{ $car->model }}"
-                        class="w-full h-full min-h-[360px] object-cover"
+                        class="w-full h-auto max-h-[560px] object-contain"
                     >
 
                 @else
@@ -204,7 +205,7 @@
                         </p>
 
                         <p class="font-bold text-slate-800">
-                            {{ $car->transmission ?? 'Automatic' }}
+                            {{ ucfirst($car->transmission ?? 'automatic') }}
                         </p>
 
                     </div>

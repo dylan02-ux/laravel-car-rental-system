@@ -29,16 +29,6 @@
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-    <!-- Success Message -->
-    @if(session('success'))
-
-        <div class="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-xl text-sm font-medium shadow-sm">
-
-            {{ session('success') }}
-
-        </div>
-
-    @endif
 
 
     <!-- Page Header -->
@@ -184,7 +174,7 @@
                                 </div>
 
                                 <div class="text-xs text-slate-400 mt-1">
-                                    {{ $booking->total_days }} days
+                                    {{ $booking->total_days }} {{ Str::plural('day', $booking->total_days) }}
                                 </div>
 
                             </td>
@@ -203,55 +193,7 @@
                             <!-- Status -->
                             <td class="px-6 py-4 whitespace-nowrap">
 
-                                @if($booking->status === 'pending')
-
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-100">
-
-                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-
-                                        Pending
-
-                                    </span>
-
-                                @elseif($booking->status === 'approved')
-
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">
-
-                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-
-                                        Approved
-
-                                    </span>
-
-                                @elseif($booking->status === 'completed')
-
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">
-
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-
-                                        Completed
-
-                                    </span>
-
-                                @elseif($booking->status === 'rejected')
-
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-100">
-
-                                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
-
-                                        Rejected
-
-                                    </span>
-
-                                @else
-
-                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
-
-                                        {{ ucfirst($booking->status) }}
-
-                                    </span>
-
-                                @endif
+                                <x-status-badge :status="$booking->status" />
 
                             </td>
 

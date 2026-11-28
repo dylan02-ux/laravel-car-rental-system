@@ -1,2 +1,12 @@
 *
 !.gitignore
+
+# Demo car photos used by database/seeders/DatabaseSeeder.php (everything else uploaded stays untracked)
+!cars/
+cars/*
+!cars/HngW2EW9llYv4fvMFf8xPtiDUHUWqMNGgoba0Q8A.jpg
+!cars/WMprpZ7O1gjiva7Dl6dKYgUhOC2OgH3GWjKKxZNy.jpg
+!cars/5q7WPvgIBn1izQt8zRwAFElOvMYoeFp9xEk6j72F.jpg
+!cars/gR2RNMzJypn2pbaCphchI8rcdUVFKMZAQTM6BdQQ.jpg
+!cars/ford-explorer-white.jpg
+!cars/CslGI1bvOox7zDZPDMPvwY89BfvmwlPLiy3pHfxT.jpg

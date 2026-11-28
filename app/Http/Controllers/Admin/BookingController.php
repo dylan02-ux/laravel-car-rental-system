@@ -30,17 +30,19 @@ class BookingController extends Controller
             'customer_name' => 'required|string|max:255',
             'customer_email' => 'required|email|max:255',
             'customer_phone' => 'required|string|max:50',
-            'customer_address' => 'required|string|max:500',
+            'customer_address' => 'nullable|string|max:500',
             'start_date' => 'required|date|after_or_equal:today',
             'end_date' => 'required|date|after:start_date',
+        ], [
+            'end_date.after' => 'The end date must be after the start date.',
         ]);
 
         $car = Car::findOrFail($validated['car_id']);
 
-        $startDate = \Carbon\Carbon::parse($validated['start_date']);
-        $endDate = \Carbon\Carbon::parse($validated['end_date']);
-        $days = $startDate->diffInDays($endDate) ?: 1;
-        $totalPrice = $days * $car->daily_rate;
+        // Count nights between the dates: Dec 1 -> Dec 4 = 3 days (end is always after start)
+        $days = \Carbon\Carbon::parse($validated['start_date'])->startOfDay()
+            ->diffInDays(\Carbon\Carbon::parse($validated['end_date'])->startOfDay());
+        $totalPrice = round($days * $car->daily_rate, 2);
 
         Booking::create([
             'car_id' => $car->id,
@@ -48,7 +50,7 @@ class BookingController extends Controller
             'customer_name' => $validated['customer_name'],
             'customer_email' => $validated['customer_email'],
             'customer_phone' => $validated['customer_phone'],
-            'customer_address' => $validated['customer_address'],
+            'customer_address' => $validated['customer_address'] ?? null,
             'start_date' => $validated['start_date'],
             'end_date' => $validated['end_date'],
             'total_days' => $days,

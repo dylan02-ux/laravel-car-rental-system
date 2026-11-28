@@ -12,6 +12,15 @@ class Authenticate extends Middleware
      */
     protected function redirectTo(Request $request): ?string
     {
-        return $request->expectsJson() ? null : route('login');
+        if ($request->expectsJson()) {
+            return null;
+        }
+
+        // Guest tried to book a car: explain why they landed on the login page
+        if ($request->routeIs('bookings.*')) {
+            session()->flash('status', 'Please sign in or create an account to book this car.');
+        }
+
+        return route('login');
     }
 }

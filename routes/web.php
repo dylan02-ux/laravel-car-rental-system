@@ -26,26 +26,37 @@ require __DIR__ . '/auth.php';
 
 /*
 |--------------------------------------------------------------------------
+| Public Routes
+|--------------------------------------------------------------------------
+|
+| Guests can browse the catalog and view car details without logging in.
+|
+*/
+
+// Home / Vehicle Catalog
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
+
+// Vehicle Details
+Route::get('/cars/{car}', [HomeController::class, 'show'])
+    ->name('cars.show');
+
+// Vehicle Search (same catalog, filtered by ?q= and/or ?category=)
+Route::get('/search', [HomeController::class, 'search'])
+    ->name('cars.search');
+
+
+/*
+|--------------------------------------------------------------------------
 | Customer Routes
 |--------------------------------------------------------------------------
 |
-| These routes require the user to be logged in.
+| These routes require the user to be logged in. Guests who try to book
+| are sent to the login page and returned to the checkout afterwards.
 |
 */
 
 Route::middleware(['auth'])->group(function () {
-
-    // Home / Vehicle Catalog
-    Route::get('/', [HomeController::class, 'index'])
-        ->name('home');
-
-    // Vehicle Details
-    Route::get('/cars/{car}', [HomeController::class, 'show'])
-        ->name('cars.show');
-
-    // Vehicle Search
-    Route::get('/search', [HomeController::class, 'search'])
-        ->name('cars.search');
 
     // Rental Checkout
     Route::get('/rent/{car}', [CustomerBookingController::class, 'checkout'])
@@ -63,10 +74,11 @@ Route::middleware(['auth'])->group(function () {
 |--------------------------------------------------------------------------
 |
 | All administrator management pages are located under /admin.
+| Only users with the admin role can open them (AdminMiddleware -> 403).
 |
 */
 
-Route::middleware(['auth'])
+Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {

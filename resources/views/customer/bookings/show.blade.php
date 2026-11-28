@@ -245,7 +245,7 @@
                             </p>
 
                             <p class="font-bold text-slate-800">
-                                {{ $booking->total_days }} Days
+                                {{ $booking->total_days }} {{ Str::plural('day', $booking->total_days) }}
                             </p>
 
                         </div>
@@ -380,53 +380,7 @@
                         </p>
 
 
-                        @if($booking->status === 'pending')
-
-                            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 text-amber-700 border border-amber-100 text-sm font-bold">
-
-                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-
-                                Pending Review
-
-                            </span>
-
-                        @elseif($booking->status === 'approved')
-
-                            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-sm font-bold">
-
-                                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-
-                                Approved
-
-                            </span>
-
-                        @elseif($booking->status === 'completed')
-
-                            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 text-sm font-bold">
-
-                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-
-                                Completed
-
-                            </span>
-
-                        @elseif($booking->status === 'rejected')
-
-                            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-50 text-red-700 border border-red-100 text-sm font-bold">
-
-                                <span class="w-2 h-2 rounded-full bg-red-500"></span>
-
-                                Rejected
-
-                            </span>
-
-                        @else
-
-                            <span class="inline-flex px-4 py-2 rounded-full bg-slate-100 text-slate-700 text-sm font-bold">
-                                {{ ucfirst($booking->status) }}
-                            </span>
-
-                        @endif
+                        <x-status-badge :status="$booking->status" />
 
                     </div>
 
@@ -473,7 +427,7 @@
                             </span>
 
                             <span class="font-bold text-slate-800">
-                                {{ $booking->total_days }} Days
+                                {{ $booking->total_days }} {{ Str::plural('day', $booking->total_days) }}
                             </span>
 
                         </div>

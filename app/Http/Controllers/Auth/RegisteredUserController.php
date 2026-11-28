@@ -47,6 +47,7 @@ class RegisteredUserController extends Controller
 
     Auth::login($user);
 
-    return redirect()->route('home');
+    // Send them back to the car they were trying to book, if any
+    return redirect()->intended(route('home'));
 }
 }

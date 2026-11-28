@@ -14,21 +14,13 @@
                             <strong>Dates:</strong> {{ $booking->start_date->format('M d, Y') }} - {{ $booking->end_date->format('M d, Y') }}
                         </p>
                         <p class="text-gray-600">
-                            <strong>Duration:</strong> {{ $booking->total_days }} days
+                            <strong>Duration:</strong> {{ $booking->total_days }} {{ Str::plural('day', $booking->total_days) }}
                         </p>
                         <p class="text-gray-600">
                             <strong>Total Price:</strong> ${{ number_format($booking->total_price, 2) }}
                         </p>
                         <p class="mt-2">
-                            <span class="px-3 py-1 text-sm font-semibold rounded-full 
-                                @if($booking->status === 'pending') bg-yellow-100 text-yellow-800
-                                @elseif($booking->status === 'approved') bg-green-100 text-green-800
-                                @elseif($booking->status === 'rejected') bg-red-100 text-red-800
-                                @elseif($booking->status === 'completed') bg-blue-100 text-blue-800
-                                @else bg-gray-100 text-gray-800
-                                @endif">
-                                {{ ucfirst($booking->status) }}
-                            </span>
+                            <x-status-badge :status="$booking->status" />
                         </p>
                     </div>
 

@@ -8,18 +8,42 @@ use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
+    /**
+     * Vehicle catalog. Supports ?category=<id> and ?q=<text>
+     * (text matches brand, model, color or category name).
+     */
     public function index(Request $request)
     {
-        $query = Car::with('category');
+        $search = trim((string) $request->query('q', ''));
 
-        if ($request->filled('category')) {
-            $query->where('category_id', $request->category);
-        }
+        $cars = Car::with('category')
+            ->when($request->filled('category'), function ($query) use ($request) {
+                $query->where('category_id', $request->query('category'));
+            })
+            ->when($search !== '', function ($query) use ($search) {
+                $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\%', '\_'], $search) . '%';
 
-        $cars = $query->get();
+                $query->where(function ($q) use ($like) {
+                    $q->where('brand', 'like', $like)
+                        ->orWhere('model', 'like', $like)
+                        ->orWhere('color', 'like', $like)
+                        ->orWhereRaw("CONCAT(brand, ' ', model) LIKE ?", [$like])
+                        ->orWhereHas('category', fn ($c) => $c->where('name', 'like', $like));
+                });
+            })
+            ->get();
+
         $categories = Category::all();
 
-        return view('home', compact('cars', 'categories'));
+        return view('home', compact('cars', 'categories', 'search'));
+    }
+
+    /**
+     * /search uses the same catalog page and filters as the home page.
+     */
+    public function search(Request $request)
+    {
+        return $this->index($request);
     }
 
     public function show(Car $car)
